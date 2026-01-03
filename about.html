@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About K999 | Animal Rescue</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&family=Playfair+Display:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f5f0 0%, #f0ebe5 100%);
+            color: #5c4b37;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 3px solid #8b7355;
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #8b7355;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links a {
+            color: #5c4b37;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: #d4b483;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.3);
+        }
+        
+        .nav-links a.active {
+            background: #8b7355;
+            color: #ffffff;
+        }
+        
+        .page-hero {
+            height: 40vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            margin-top: 80px;
+            background: linear-gradient(rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)),
+                        url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1600') center/cover;
+        }
+        
+        .page-hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #5c3c1b;
+            margin-bottom: 10px;
+        }
+        
+        .about-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 30px;
+        }
+        
+        .about-section {
+            margin-bottom: 60px;
+        }
+        
+        .about-section h2 {
+            font-size: 2.2rem;
+            color: #8b7355;
+            margin-bottom: 25px;
+            font-family: 'Playfair Display', serif;
+            border-left: 5px solid #d4b483;
+            padding-left: 15px;
+        }
+        
+        .about-section p {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #7a6b5a;
+            margin-bottom: 15px;
+        }
+        
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .about-card {
+            background: white;
+            padding: 35px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(139, 115, 85, 0.1);
+            border: 2px solid rgba(212, 180, 131, 0.3);
+        }
+        
+        .about-card h3 {
+            color: #5c3c1b;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .internship-section {
+            background: linear-gradient(135deg, #e6d8c3 0%, #d4b483 100%);
+            padding: 50px 30px;
+            border-radius: 15px;
+            margin: 40px 0;
+        }
+        
+        .internship-section h2 {
+            color: #5c3c1b;
+            font-size: 2rem;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .internship-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .internship-list li {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 50px 30px;
+            background: #8b7355;
+            border-radius: 15px;
+            margin-top: 40px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 35px;
+            background: white;
+            color: #8b7355;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid white;
+        }
+        
+        .cta-button:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        footer {
+            padding: 50px 40px 25px;
+            text-align: center;
+            background: #8b7355;
+            color: #f8f5f0;
+            border-top: 3px solid #d4b483;
+            margin-top: 60px;
+        }
+        
+        .footer-links a {
+            color: #f0ebe5;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 15px; flex-direction: column; gap: 15px; }
+            .page-hero { height: 30vh; margin-top: 120px; }
+            .page-hero h1 { font-size: 2.2rem; }
+            .about-content { padding: 40px 20px; }
+            .about-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/screenshot(902).png" alt="K999 Logo" class="logo-img">
+            <a href="index.html" class="logo-text">K999</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="pets.html">Pets Available</a>
+            <a href="about.html" class="active">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    
+    <section class="page-hero">
+        <div>
+            <h1>About K999</h1>
+            <p style="font-size: 1.2rem; color: #7a6b5a;">Our story, mission, and commitment to animal welfare</p>
+        </div>
+    </section>
+    
+    <div class="about-content">
+        <section class="about-section">
+            <h2>Our Story</h2>
+            <p>Founded in 2025, K999 began as a small group of passionate animal lovers responding to the growing stray animal crisis in the UAE. What started as weekend rescue missions has grown into the UAE's most comprehensive animal rescue organization.</p>
+            <p>We recognized a critical gap in emergency response for animals in distress. While human emergency services are well-established, animals often faced suffering without timely intervention. K999 was created to fill this "Golden Hour" gap.</p>
+            <p>Today, we operate 24/7 across all seven Emirates with a team of dedicated professionals, volunteers, and veterinarians.</p>
+        </section>
+        
+        <section class="about-section">
+            <h2>Our Approach</h2>
+            <p>K999 operates on a unique four-pillar model that ensures comprehensive care for every animal we rescue:</p>
+            
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>🚨 Rescue</h3>
+                    <p>Our 24/7 emergency teams respond within 30 minutes to reports of animals in distress across all Emirates.</p>
+                </div>
+                
+                <div class="about-card">
+                    <h3>🏥 Rehabilitate</h3>
+                    <p>State-of-the-art medical and behavioral rehabilitation at our specialized facilities to restore health and confidence.</p>
+                </div>
+                
+                <div class="about-card">
+                    <h3>💖 Rehome</h3>
+                    <p>Meticulous adoption process ensuring perfect matches between animals and loving forever families.</p>
+                </div>
+                
+                <div class="about-card">
+                    <h3>📚 Educate</h3>
+                    <p>Community programs promoting responsible pet ownership, animal welfare awareness, and youth engagement.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="internship-section">
+            <h2>Internship & Volunteer Program</h2>
+            <p style="text-align: center; margin-bottom: 25px; color: #5c3c1b; font-size: 1.1rem;">
+                We offer hands-on experience for UAE youth and community members through our structured programs:
+            </p>
+            
+            <ul class="internship-list">
+                <li>🎓 <strong>Teen Internships (16-18 years):</strong> School-break programs in animal care, veterinary assistance, and facility operations</li>
+                <li>👩‍⚕️ <strong>Veterinary Internships:</strong> For pre-vet and veterinary students to gain clinical experience</li>
+                <li>🤝 <strong>Community Volunteering:</strong> Weekly opportunities for adults in rescue support, animal socialization, and events</li>
+                <li>📋 <strong>Corporate Volunteering:</strong> Team-building days for companies to support our mission</li>
+                <li>🏆 <strong>Skill Development:</strong> CV building, reference letters, and certification upon completion</li>
+            </ul>
+            
+            <p style="text-align: center; margin-top: 25px; color: #5c3c1b;">
+                All internships include training, supervision, and the opportunity to make a real difference in animal lives.
+            </p>
+        </section>
+        
+        <section class="about-section">
+            <h2>Our Impact</h2>
+            <p>We don't just rescue animals - we create lasting change through multiple dimensions:</p>
+            <p><strong>Public Safety:</strong> Removing aggressive or sick animals from public spaces through humane methods</p>
+            <p><strong>Youth Development:</strong> Providing internships and vocational training for UAE teens to build practical skills</p>
+            <p><strong>Community Education:</strong> Teaching responsible pet ownership through workshops, schools, and social media</p>
+            <p><strong>Sustainable Solutions:</strong> Implementing TNR (Trap-Neuter-Return) programs for humane population control</p>
+            <p><strong>Economic Value:</strong> Creating jobs, volunteer opportunities, and supporting local veterinary services</p>
+        </section>
+        
+        <section class="cta-section">
+            <h2 style="color: white; margin-bottom: 20px;">Ready to Make a Difference?</h2>
+            <p style="color: #f0ebe5; margin-bottom: 25px; font-size: 1.1rem;">
+                Whether you want to adopt, volunteer, intern, or support our mission - every contribution matters.
+            </p>
+            <a href="contact.html" class="cta-button">Get Involved Today</a>
+        </section>
+    </div>
+    
+    <footer>
+        <h3 style="color: #f8f5f0; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Contact K999</h3>
+        <p style="margin-bottom: 20px; color: #f0ebe5;">
+            🚨 <strong>Emergency Line:</strong> +971 50 999 K999
+        </p>
+        <div class="footer-links" style="margin-bottom: 20px;">
+            <a href="index.html">Home</a> | 
+            <a href="pets.html">Pets Available</a> | 
+            <a href="about.html">About</a> | 
+            <a href="services.html">Services</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+        <p style="opacity: 0.9;">© 2024 K999 Animal Rescue</p>
+    </footer>
+</body>
+</html>

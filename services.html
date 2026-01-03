@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services | K999 Animal Rescue</title>
+    <style>
+        /* COPY ALL STYLES FROM INDEX.HTML */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&family=Playfair+Display:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f5f0 0%, #f0ebe5 100%);
+            color: #5c4b37;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 3px solid #8b7355;
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #8b7355;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(139, 115, 85, 0.2);
+            letter-spacing: 2px;
+        }
+        
+        .nav-links a {
+            color: #5c4b37;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: #d4b483;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.3);
+            border-color: #b39662;
+        }
+        
+        .nav-links a.active {
+            background: #8b7355;
+            color: #ffffff;
+        }
+        
+        /* SERVICES PAGE SPECIFIC STYLES */
+        .page-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            margin-top: 100px;
+            background: linear-gradient(rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)),
+                        url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=1600') center/cover;
+        }
+        
+        .page-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #5c3c1b;
+            margin-bottom: 20px;
+        }
+        
+        /* SERVICES GRID */
+        .services-main {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 50px;
+        }
+        
+        .service-category {
+            margin-bottom: 120px;
+        }
+        
+        .category-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .category-header h2 {
+            font-size: 3rem;
+            color: #8b7355;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .category-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, #d4b483, #8b7355);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .service-card-detailed {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(212, 180, 131, 0.3);
+            position: relative;
+        }
+        
+        .service-card-detailed:hover {
+            transform: translateY(-15px);
+            border-color: #d4b483;
+            box-shadow: 0 25px 50px rgba(139, 115, 85, 0.2);
+        }
+        
+        .service-image {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .service-card-detailed:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 40px 35px;
+        }
+        
+        .service-content h3 {
+            color: #5c3c1b;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .service-content p {
+            color: #7a6b5a;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+        
+        .service-features {
+            list-style: none;
+            margin: 25px 0;
+        }
+        
+        .service-features li {
+            padding: 8px 0;
+            color: #7a6b5a;
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #d4b483;
+            font-weight: bold;
+        }
+        
+        .service-price {
+            display: inline-block;
+            background: #e6d8c3;
+            color: #5c3c1b;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+        
+        /* EMERGENCY BANNER */
+        .emergency-banner {
+            background: linear-gradient(135deg, #c19a6b 0%, #d4b483 100%);
+            padding: 80px 50px;
+            text-align: center;
+            margin: 100px 0;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .emergency-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/dark-stripes.png');
+            opacity: 0.1;
+        }
+        
+        .emergency-banner h2 {
+            font-size: 2.8rem;
+            color: #5c3c1b;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+        }
+        
+        .emergency-btn-large {
+            display: inline-block;
+            padding: 20px 50px;
+            background: #8b7355;
+            color: white;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-radius: 50px;
+            margin-top: 30px;
+            transition: all 0.3s;
+            border: 2px solid #8b7355;
+            position: relative;
+        }
+        
+        .emergency-btn-large:hover {
+            background: transparent;
+            color: #5c3c1b;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.3);
+        }
+        
+        /* PROCESS SECTION */
+        .process-section {
+            padding: 100px 50px;
+            text-align: center;
+            background: linear-gradient(to bottom, #f8f5f0, #f0ebe5);
+        }
+        
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 60px auto 0;
+        }
+        
+        .process-step {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.1);
+            position: relative;
+        }
+        
+        .step-number {
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: #d4b483;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.5rem;
+        }
+        
+        .process-step h4 {
+            color: #5c3c1b;
+            font-size: 1.5rem;
+            margin: 20px 0 15px;
+        }
+        
+        /* FOOTER */
+        footer {
+            padding: 60px 50px 30px;
+            text-align: center;
+            background: #8b7355;
+            color: #f8f5f0;
+            border-top: 3px solid #d4b483;
+        }
+        
+        footer h3 {
+            color: #f8f5f0;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .footer-links a {
+            color: #f0ebe5;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #d4b483;
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; flex-direction: column; gap: 20px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .page-hero { height: 50vh; margin-top: 120px; }
+            .page-hero h1 { font-size: 2.5rem; }
+            .services-main { padding: 60px 20px; }
+            .services-grid { grid-template-columns: 1fr; }
+            .emergency-banner { padding: 60px 20px; }
+            .emergency-banner h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">K999</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html" class="active">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div>
+            <h1>Our Services</h1>
+            <p style="font-size: 1.3rem; color: #7a6b5a;">Comprehensive animal rescue, rehabilitation, and adoption services</p>
+        </div>
+    </section>
+    
+    <!-- SERVICES MAIN CONTENT -->
+    <div class="services-main">
+        <!-- EMERGENCY SERVICES -->
+        <section class="service-category">
+            <div class="category-header">
+                <h2>Emergency Services</h2>
+                <p style="color: #7a6b5a; max-width: 800px; margin: 20px auto;">24/7 rapid response for animals in distress</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80" alt="Emergency Rescue">
+                    </div>
+                    <div class="service-content">
+                        <h3>🚨 Emergency Rescue</h3>
+                        <p>Our rapid response teams are available 24/7 across all Emirates. We reach any location within 30 minutes of notification.</p>
+                        <ul class="service-features">
+                            <li>GPS-enabled emergency vehicles</li>
+                            <li>Specialized rescue equipment</li>
+                            <li>On-site first aid capabilities</li>
+                            <li>Multi-lingual response teams</li>
+                        </ul>
+                        <div class="service-price">FREE Emergency Service</div>
+                    </div>
+                </div>
+                
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80" alt="Veterinary Emergency">
+                    </div>
+                    <div class="service-content">
+                        <h3>🏥 Emergency Veterinary Care</h3>
+                        <p>Immediate medical attention for injured or critically ill animals at our state-of-the-art emergency clinic.</p>
+                        <ul class="service-features">
+                            <li>Emergency surgery capabilities</li>
+                            <li>Digital X-ray and ultrasound</li>
+                            <li>Blood bank on-site</li>
+                            <li>Critical care monitoring</li>
+                        </ul>
+                        <div class="service-price">Subsidized Rates Available</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- REHABILITATION SERVICES -->
+        <section class="service-category">
+            <div class="category-header">
+                <h2>Rehabilitation Services</h2>
+                <p style="color: #7a6b5a; max-width: 800px; margin: 20px auto;">Comprehensive care and recovery programs</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1541364983171-a8ba01e95cfc?auto=format&fit=crop&w=800&q=80" alt="Medical Rehabilitation">
+                    </div>
+                    <div class="service-content">
+                        <h3>🩺 Medical Rehabilitation</h3>
+                        <p>Complete medical care including surgeries, treatments, and long-term recovery plans for rescued animals.</p>
+                        <ul class="service-features">
+                            <li>Orthopedic surgery</li>
+                            <li>Dental procedures</li>
+                            <li>Parasite treatment</li>
+                            <li>Vaccination programs</li>
+                        </ul>
+                        <div class="service-price">Fully Funded for Rescues</div>
+                    </div>
+                </div>
+                
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=800&q=80" alt="Behavioral Rehabilitation">
+                    </div>
+                    <div class="service-content">
+                        <h3>🧠 Behavioral Rehabilitation</h3>
+                        <p>Specialized training and therapy for animals with behavioral issues due to trauma or neglect.</p>
+                        <ul class="service-features">
+                            <li>Fear and anxiety reduction</li>
+                            <li>Socialization programs</li>
+                            <li>Basic obedience training</li>
+                            <li>Adoption preparation</li>
+                        </ul>
+                        <div class="service-price">Custom Programs Available</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ADOPTION SERVICES -->
+        <section class="service-category">
+            <div class="category-header">
+                <h2>Adoption & Rehoming</h2>
+                <p style="color: #7a6b5a; max-width: 800px; margin: 20px auto;">Finding forever homes for our rescued animals</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Adoption Program">
+                    </div>
+                    <div class="service-content">
+                        <h3>💖 Adoption Program</h3>
+                        <p>Thorough screening and matching process to ensure successful, lifelong placements for our animals.</p>
+                        <ul class="service-features">
+                            <li>Home environment assessments</li>
+                            <li>Family-animal compatibility tests</li>
+                            <li>Trial adoption periods</li>
+                            <li>Post-adoption support</li>
+                        </ul>
+                        <div class="service-price">Adoption Fees: 500-1500 AED</div>
+                    </div>
+                </div>
+                
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Foster Program">
+                    </div>
+                    <div class="service-content">
+                        <h3>🏡 Foster Program</h3>
+                        <p>Temporary care for animals not yet ready for adoption or needing special attention.</p>
+                        <ul class="service-features">
+                            <li>All supplies provided</li>
+                            <li>Veterinary support included</li>
+                            <li>Training and guidance</li>
+                            <li>Community of foster families</li>
+                        </ul>
+                        <div class="service-price">Completely Free</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- EMERGENCY BANNER -->
+        <section class="emergency-banner">
+            <h2>ANIMAL EMERGENCY?</h2>
+            <p style="font-size: 1.3rem; color: #5c3c1b; max-width: 800px; margin: 0 auto;">
+                Don't wait. Every second counts. Our elite rescue team is standing by 24/7.
+            </p>
+            <a href="contact.html" class="emergency-btn-large">
+                🚨 CALL NOW: +971 50 999 K999
+            </a>
+        </section>
+        
+        <!-- ADDITIONAL SERVICES -->
+        <section class="service-category">
+            <div class="category-header">
+                <h2>Community Services</h2>
+                <p style="color: #7a6b5a; max-width: 800px; margin: 20px auto;">Education and support for the community</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?auto=format&fit=crop&w=800&q=80" alt="Education Programs">
+                    </div>
+                    <div class="service-content">
+                        <h3>📚 Education Programs</h3>
+                        <p>Workshops and seminars promoting responsible pet ownership and animal welfare awareness.</p>
+                        <ul class="service-features">
+                            <li>School outreach programs</li>
+                            <li>Community workshops</li>
+                            <li>Online educational resources</li>
+                            <li>Certification courses</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="service-card-detailed">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&w=800&q=80" alt="TNR Program">
+                    </div>
+                    <div class="service-content">
+                        <h3>🐾 TNR Program</h3>
+                        <p>Humane population control through Trap-Neuter-Return initiatives for community cats.</p>
+                        <ul class="service-features">
+                            <li>Free sterilization for stray cats</li>
+                            <li>Community cat colony management</li>
+                            <li>Vaccination during TNR</li>
+                            <li>Ear-tipping for identification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- PROCESS SECTION -->
+    <section class="process-section">
+        <h2 style="font-size: 3rem; color: #8b7355; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Our Process</h2>
+        <p style="color: #7a6b5a; max-width: 800px; margin: 0 auto 50px;">From rescue to forever home - our comprehensive approach</p>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Emergency Response</h4>
+                <p>24/7 teams respond immediately to distress calls across the UAE</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>Medical Assessment</h4>
+                <p>Comprehensive veterinary evaluation and immediate care</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>Rehabilitation</h4>
+                <p>Medical treatment, behavioral therapy, and recovery</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>Forever Home</h4>
+                <p>Matching with loving families and post-adoption support</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <h3>Contact K999</h3>
+        <p style="font-size: 1.3rem; margin-bottom: 20px; color: #f0ebe5;">
+            🚨 <strong>Emergency Line:</strong> +971 50 999 K999
+        </p>
+        <p style="margin-bottom: 10px;">📧 Email: rescue@k999.ae</p>
+        <p style="margin-bottom: 30px;">📍 Dubai, United Arab Emirates</p>
+        
+        <div class="footer-links" style="margin-bottom: 30px;">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">About</a> | 
+            <a href="services.html">Services</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+        
+        <p style="opacity: 0.9; font-style: italic;">"Every life deserves a chance at happiness."</p>
+        <p style="margin-top: 40px; font-size: 0.9rem;">© 2024 K999 Animal Rescue</p>
+    </footer>
+</body>
+</html>

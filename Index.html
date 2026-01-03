@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K999 | Home - Animal Rescue</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&family=Playfair+Display:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f5f0 0%, #f0ebe5 100%);
+            color: #5c4b37;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 3px solid #8b7355;
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #8b7355;
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+        
+        .nav-links a {
+            color: #5c4b37;
+            text-decoration: none;
+            margin: 0 10px;
+            font-weight: 600;
+            padding: 10px 20px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: #d4b483;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.3);
+        }
+        
+        .nav-links a.active {
+            background: #8b7355;
+            color: #ffffff;
+        }
+        
+        .hero {
+            height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 80px;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1516371535707-512a1e83bb9a?auto=format&fit=crop&w=1600') center/cover;
+            opacity: 0.2;
+            z-index: -1;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #5c3c1b;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            color: #7a6b5a;
+        }
+        
+        .emergency-btn {
+            display: inline-block;
+            padding: 15px 35px;
+            background: linear-gradient(45deg, #c19a6b, #d4b483);
+            color: #5c3c1b;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            animation: pulse 2s infinite;
+            box-shadow: 0 10px 30px rgba(193, 154, 107, 0.3);
+            transition: all 0.3s;
+            border: 2px solid #b39662;
+        }
+        
+        .emergency-btn:hover {
+            transform: scale(1.05);
+            animation: none;
+        }
+        
+        .services-preview {
+            padding: 80px 40px;
+            text-align: center;
+            background: linear-gradient(to bottom, #f8f5f0, #f0ebe5);
+        }
+        
+        .services-preview h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: #8b7355;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto 40px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px 25px;
+            transition: all 0.3s;
+            border: 2px solid rgba(212, 180, 131, 0.3);
+            box-shadow: 0 10px 20px rgba(139, 115, 85, 0.1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #d4b483;
+        }
+        
+        .service-card h3 {
+            color: #5c3c1b;
+            margin: 15px 0 10px;
+            font-size: 1.3rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #8b7355;
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: #d4b483;
+            transform: translateY(-3px);
+        }
+        
+        .stats {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #e6d8c3 0%, #d4b483 100%);
+            text-align: center;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .stat-item {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #5c3c1b;
+        }
+        
+        footer {
+            padding: 50px 40px 25px;
+            text-align: center;
+            background: #8b7355;
+            color: #f8f5f0;
+            border-top: 3px solid #d4b483;
+        }
+        
+        .footer-links a {
+            color: #f0ebe5;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 15px; flex-direction: column; gap: 15px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .services-preview { padding: 50px 20px; }
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="images/screenshot(902).png" alt="K999 Logo" class="logo-img">
+            <a href="index.html" class="logo-text">K999</a>
+        </div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Home</a>
+            <a href="pets.html">Pets Available</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </nav>
+    
+    <section class="hero">
+        <div class="hero-content">
+            <h1>K999 Animal Rescue</h1>
+            <p>Providing 24/7 emergency rescue and rehabilitation services across the UAE.</p>
+            <a href="contact.html" class="emergency-btn">🚨 Emergency Hotline: +971 50 999 K999</a>
+        </div>
+    </section>
+    
+    <section class="services-preview">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>🚨 Emergency Rescue</h3>
+                <p>24/7 rapid response teams for animal emergencies.</p>
+            </div>
+            <div class="service-card">
+                <h3>🏥 Veterinary Care</h3>
+                <p>State-of-the-art medical facilities and care.</p>
+            </div>
+            <div class="service-card">
+                <h3>💖 Adoption Program</h3>
+                <p>Finding forever homes for rescued animals.</p>
+            </div>
+        </div>
+        <a href="services.html" class="cta-button">View All Services →</a>
+    </section>
+    
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div>5000+</div>
+                <div style="font-size: 1rem;">Animals Saved</div>
+            </div>
+            <div class="stat-item">
+                <div>24/7</div>
+                <div style="font-size: 1rem;">Service Hours</div>
+            </div>
+            <div class="stat-item">
+                <div>98%</div>
+                <div style="font-size: 1rem;">Success Rate</div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <h3 style="color: #f8f5f0; margin-bottom: 20px; font-family: 'Playfair Display', serif;">Contact K999</h3>
+        <p style="margin-bottom: 20px; color: #f0ebe5;">
+            🚨 <strong>Emergency Line:</strong> +971 50 999 K999
+        </p>
+        <div class="footer-links" style="margin-bottom: 20px;">
+            <a href="index.html">Home</a> | 
+            <a href="pets.html">Pets Available</a> | 
+            <a href="about.html">About</a> | 
+            <a href="services.html">Services</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+        <p style="opacity: 0.9;">© 2024 K999 Animal Rescue</p>
+    </footer>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const stats = document.querySelectorAll('.stat-item div:first-child');
+            stats.forEach(stat => {
+                const target = parseInt(stat.textContent.replace('+', ''));
+                let current = 0;
+                const increment = target / 40;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    stat.textContent = Math.floor(current) + (stat.textContent.includes('+') ? '+' : '');
+                }, 50);
+            });
+        });
+    </script>
+</body>
+</html>

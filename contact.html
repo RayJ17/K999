@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | K999 Animal Rescue</title>
+    <style>
+        /* COPY ALL STYLES FROM INDEX.HTML */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;900&family=Playfair+Display:wght@700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f5f0 0%, #f0ebe5 100%);
+            color: #5c4b37;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 50px;
+            background: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 3px solid #8b7355;
+            box-shadow: 0 5px 20px rgba(139, 115, 85, 0.1);
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #8b7355;
+            text-decoration: none;
+            text-shadow: 2px 2px 4px rgba(139, 115, 85, 0.2);
+            letter-spacing: 2px;
+        }
+        
+        .nav-links a {
+            color: #5c4b37;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: 600;
+            padding: 12px 25px;
+            border-radius: 30px;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: #d4b483;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 180, 131, 0.3);
+            border-color: #b39662;
+        }
+        
+        .nav-links a.active {
+            background: #8b7355;
+            color: #ffffff;
+        }
+        
+        /* CONTACT PAGE SPECIFIC STYLES */
+        .page-hero {
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 20px;
+            position: relative;
+            margin-top: 100px;
+            background: linear-gradient(rgba(248, 245, 240, 0.9), rgba(248, 245, 240, 0.9)),
+                        url('https://images.unsplash.com/photo-1518717758536-85ae29035b6d?auto=format&fit=crop&w=1600') center/cover;
+        }
+        
+        .page-hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #5c3c1b;
+            margin-bottom: 20px;
+        }
+        
+        /* CONTACT CONTAINER */
+        .contact-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+        }
+        
+        /* CONTACT INFO */
+        .contact-info {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.1);
+            border: 2px solid rgba(212, 180, 131, 0.3);
+        }
+        
+        .contact-info h2 {
+            color: #8b7355;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .contact-info h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #d4b483, #8b7355);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 35px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(212, 180, 131, 0.3);
+        }
+        
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: #e6d8c3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: #8b7355;
+            font-size: 1.5rem;
+        }
+        
+        .contact-details h3 {
+            color: #5c3c1b;
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+        }
+        
+        .contact-details p {
+            color: #7a6b5a;
+            line-height: 1.6;
+        }
+        
+        .emergency-contact {
+            background: linear-gradient(135deg, #c19a6b 0%, #d4b483 100%);
+            padding: 40px;
+            border-radius: 20px;
+            margin-top: 40px;
+            text-align: center;
+            border: 3px solid #b39662;
+            animation: gentlePulse 3s infinite;
+        }
+        
+        .emergency-contact h3 {
+            color: #5c3c1b;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .emergency-contact p {
+            font-size: 2rem;
+            font-weight: 900;
+            color: #5c3c1b;
+            margin: 20px 0;
+        }
+        
+        /* CONTACT FORM */
+        .contact-form {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(139, 115, 85, 0.1);
+            border: 2px solid rgba(212, 180, 131, 0.3);
+        }
+        
+        .contact-form h2 {
+            color: #8b7355;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .contact-form h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #d4b483, #8b7355);
+        }
+        
+        .form-group {
+            margin-bottom: 30px;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #5c3c1b;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(212, 180, 131, 0.3);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            background: #f8f5f0;
+            transition: all 0.3s;
+            color: #5c4b37;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #d4b483;
+            box-shadow: 0 0 0 3px rgba(212, 180, 131, 0.2);
+            background: white;
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background: #8b7355;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 40px;
+        }
+        
+        .submit-btn:hover {
+            background: #d4b483;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(139, 115, 85, 0.2);
+        }
+        
+        /* LOCATION MAP */
+        .location-section {
+            padding: 100px 50px;
+            text-align: center;
+            background: linear-gradient(to bottom, #f8f5f0, #f0ebe5);
+        }
+        
+        .location-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .location-info {
+            text-align: left;
+        }
+        
+        .location-info h2 {
+            color: #8b7355;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .location-map {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(139, 115, 85, 0.15);
+            height: 400px;
+            background: #e6d8c3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b7355;
+            font-size: 1.2rem;
+        }
+        
+        /* FAQ */
+        .faq-section {
+            padding: 100px 50px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .faq-section h2 {
+            text-align: center;
+            color: #8b7355;
+            font-size: 3rem;
+            margin-bottom: 60px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(139, 115, 85, 0.1);
+            border: 2px solid rgba(212, 180, 131, 0.3);
+        }
+        
+        .faq-question {
+            padding: 25px 30px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #5c3c1b;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+            color: #7a6b5a;
+            line-height: 1.7;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 30px 30px;
+            max-height: 500px;
+        }
+        
+        /* FOOTER */
+        footer {
+            padding: 60px 50px 30px;
+            text-align: center;
+            background: #8b7355;
+            color: #f8f5f0;
+            border-top: 3px solid #d4b483;
+        }
+        
+        footer h3 {
+            color: #f8f5f0;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .footer-links a {
+            color: #f0ebe5;
+            text-decoration: none;
+            margin: 0 15px;
+            transition: all 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #d4b483;
+            text-decoration: underline;
+        }
+        
+        @keyframes gentlePulse {
+            0% { box-shadow: 0 10px 30px rgba(193, 154, 107, 0.3); }
+            50% { box-shadow: 0 15px 40px rgba(193, 154, 107, 0.4); }
+            100% { box-shadow: 0 10px 30px rgba(193, 154, 107, 0.3); }
+        }
+        
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; flex-direction: column; gap: 20px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; }
+            .page-hero { height: 50vh; margin-top: 120px; }
+            .page-hero h1 { font-size: 2.5rem; }
+            .contact-container { padding: 60px 20px; grid-template-columns: 1fr; }
+            .location-section { padding: 60px 20px; }
+            .faq-section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">K999</a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="services.html">Services</a>
+            <a href="contact.html" class="active">Contact</a>
+        </div>
+    </nav>
+    
+    <!-- PAGE HERO -->
+    <section class="page-hero">
+        <div>
+            <h1>Contact Us</h1>
+            <p style="font-size: 1.3rem; color: #7a6b5a;">We're here to help 24/7. Reach out for emergencies, adoptions, or inquiries.</p>
+        </div>
+    </section>
+    
+    <!-- CONTACT CONTAINER -->
+    <div class="contact-container">
+        <!-- CONTACT INFO -->
+        <div class="contact-info">
+            <h2>Get in Touch</h2>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-details">
+                    <h3>Emergency Hotline</h3>
+                    <p style="font-size: 1.5rem; font-weight: 700; color: #8b7355;">+971 50 999 K999</p>
+                    <p>Available 24 hours, 7 days a week for animal emergencies</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-details">
+                    <h3>General Inquiries</h3>
+                    <p>rescue@k999.ae</p>
+                    <p>Phone: +971 4 567 8901</p>
+                    <p>Response time: Within 24 hours</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">🏢</div>
+                <div class="contact-details">
+                    <h3>Main Facility</h3>
+                    <p>K999 Animal Rescue Center</p>
+                    <p>Al Qusais, Dubai, UAE</p>
+                    <p>Open: Monday-Sunday, 8:00 AM - 8:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                <div class="contact-details">
+                    <h3>Additional Centers</h3>
+                    <p>Abu Dhabi Branch: Al Falah Street</p>
+                    <p>Sharjah Branch: Al Khan Area</p>
+                    <p>Emergency vehicles across all Emirates</p>
+                </div>
+            </div>
+            
+            <div class="emergency-contact">
+                <h3>🚨 IMMEDIATE ASSISTANCE NEEDED?</h3>
+                <p>+971 50 999 K999</p>
+                <p style="font-size: 1rem;">Call now for injured, distressed, or endangered animals</p>
+            </div>
+        </div>
+        
+        <!-- CONTACT FORM -->
+        <div class="contact-form">
+            <h2>Send a Message</h2>
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" class="form-control" required placeholder="Your name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" class="form-control" required placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" class="form-control" placeholder="+971 50 XXX XXXX">
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject *</label>
+                    <select id="subject" class="form-control" required>
+                        <option value="">Select a reason</option>
+                        <option value="emergency">Animal Emergency</option>
+                        <option value="adoption">Adoption Inquiry</option>
+                        <option value="volunteer">Volunteer Application</option>
+                        <option value="donation">Donation Inquiry</option>
+                        <option value="general">General Question</option>
+                        <option value="report">Report Animal in Distress</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message *</label>
+                    <textarea id="message" class="form-control" required placeholder="Please provide details..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Send Message</button>
+                
+                <p style="text-align: center; margin-top: 20px; color: #7a6b5a; font-size: 0.9rem;">
+                    For emergencies, please call our hotline immediately.
+                </p>
+            </form>
+        </div>
+    </div>
+    
+    <!-- LOCATION SECTION -->
+    <section class="location-section">
+        <div class="location-container">
+            <div class="location-info">
+                <h2>Visit Our Facility</h2>
+                <p style="font-size: 1.2rem; margin-bottom: 20px; color: #7a6b5a;">
+                    Our main rescue center in Dubai is open for visits by appointment.
+                </p>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #5c3c1b; margin-bottom: 10px;">📍 Address</h3>
+                    <p>K999 Animal Rescue Center<br>
+                    Al Qusais Industrial Area 4<br>
+                    Dubai, United Arab Emirates</p>
+                </div>
+                <div style="margin-bottom: 30px;">
+                    <h3 style="color: #5c3c1b; margin-bottom: 10px;">🕐 Hours</h3>
+                    <p>Emergency Services: 24/7<br>
+                    Facility Visits: 8:00 AM - 8:00 PM<br>
+                    Adoption Viewings: By Appointment</p>
+                </div>
+                <div>
+                    <h3 style="color: #5c3c1b; margin-bottom: 10px;">📞 Contact</h3>
+                    <p>Appointments: +971 4 567 8901<br>
+                    Emergency: +971 50 999 K999<br>
+                    Email: visit@k999.ae</p>
+                </div>
+            </div>
+            
+            <div class="location-map">
+                <!-- Map placeholder - in real site, embed Google Maps -->
+                <div style="text-align: center; padding: 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 20px;">🗺️</div>
+                    <p>K999 Animal Rescue Center<br>Dubai, UAE</p>
+                    <p style="font-size: 0.9rem; margin-top: 20px; opacity: 0.7;">Interactive map would be embedded here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- FAQ SECTION -->
+    <section class="faq-section">
+        <h2>Frequently Asked Questions</h2>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                What should I do if I find an injured animal?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Call our emergency hotline immediately: +971 50 999 K999. Do not attempt to handle severely injured animals yourself. Stay nearby to guide our team and keep the animal calm if safe to do so.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                How much does it cost to adopt an animal?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Adoption fees range from 500-1500 AED depending on the animal's age, medical history, and care requirements. This fee includes full veterinary check-up, vaccinations, microchipping, and sterilization.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                Can I volunteer at K999?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                Yes! We offer volunteer opportunities for those 18+. Positions include animal care, facility maintenance, event support, and administrative help. Teen internships (16-18) are also available during school breaks.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                What areas do you serve?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                We operate across all seven Emirates with emergency response teams in Dubai, Abu Dhabi, Sharjah, Ajman, Umm Al Quwain, Ras Al Khaimah, and Fujairah. Our main facility is in Dubai.
+            </div>
+        </div>
+        
+        <div class="faq-item">
+            <div class="faq-question">
+                How can I support K999?
+                <span>+</span>
+            </div>
+            <div class="faq-answer">
+                You can support us through donations, volunteering, fostering animals, corporate partnerships, or by adopting. Every contribution helps save more lives.
+            </div>
+        </div>
+    </section>
+    
+    <!-- FOOTER -->
+    <footer>
+        <h3>Contact K999</h3>
+        <p style="font-size: 1.3rem; margin-bottom: 20px; color: #f0ebe5;">
+            🚨 <strong>Emergency Line:</strong> +971 50 999 K999
+        </p>
+        <p style="margin-bottom: 10px;">📧 Email: rescue@k999.ae</p>
+        <p style="margin-bottom: 30px;">📍 Dubai, United Arab Emirates</p>
+        
+        <div class="footer-links" style="margin-bottom: 30px;">
+            <a href="index.html">Home</a> | 
+            <a href="about.html">About</a> | 
+            <a href="services.html">Services</a> | 
+            <a href="contact.html">Contact</a>
+        </div>
+        
+        <p style="opacity: 0.9; font-style: italic;">"Every life deserves a chance at happiness."</p>
+        <p style="margin-top: 40px; font-size: 0.9rem;">© 2024 K999 Animal Rescue</p>
+    </footer>
+    
+    <!-- JAVASCRIPT -->
+    <script>
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will respond within 24 hours.');
+            this.reset();
+        });
+        
+        // FAQ functionality
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+                
+                const icon = question.querySelector('span');
+                icon.textContent = item.classList.contains('active') ? '−' : '+';
+            });
+        });
+        
+        // Emergency contact animation
+        const emergencyContact = document.querySelector('.emergency-contact');
+        setInterval(() => {
+            emergencyContact.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                emergencyContact.style.transform = 'scale(1)';
+            }, 300);
+        }, 5000);
+    </script>
+</body>
+</html>
